@@ -87,9 +87,8 @@ ssh "${SSH_OPTS[@]}" "$TARGET" "
     set -e
     cp ~/.env ${REMOTE_DIR}
     cd '${REMOTE_DIR}'
-    npm install
+    npm ci
     npm run build
-    npm run seed
     sudo systemctl restart ${SERVICE}
     sleep 2
     sudo systemctl is-active --quiet ${SERVICE} && echo 'service is running'

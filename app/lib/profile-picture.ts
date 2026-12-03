@@ -23,11 +23,11 @@ export const PROFILE_PICTURE_TYPES = {
 export function getProfilePictureDirectory(): string {
     const configuredDirectory = process.env.PROFILE_UPLOAD_DIR;
 
-    if (!configuredDirectory) {
-        throw new Error('PROFILE_UPLOAD_DIR is not configured.');
+    if (configuredDirectory) {
+        return configuredDirectory;
     }
 
-    return path.resolve(process.cwd(), configuredDirectory);
+    return path.join(process.cwd(), "uploads", "profile-pictures");
 }
 
 export function getImageType(

@@ -103,10 +103,13 @@ fi
 
 say "Creating $APP_DIR"
 
+mkdir -p "/var/lib/${APP_NAME}/uploads/profile-pictures"
 mkdir -p "$APP_DIR"
 
 # The person deploying owns the code directory so they can rsync into it.
+chown -R "$DEPLOY_USER:$APP_USER" "/var/lib/${APP_NAME}/uploads/profile-pictures"
 chown -R "$DEPLOY_USER:$APP_USER" "$APP_DIR"
+chmod 770 "/var/lib/${APP_NAME}/uploads/profile-pictures"
 chmod 770 "$APP_DIR"
 
 
@@ -161,7 +164,7 @@ DB_PASSWORD=${password}
 
 SESSION_SECRET=${session_secret}
 
-PROFILE_UPLOAD_DIR=${APP_DIR}/uploads/profile-pictures
+PROFILE_UPLOAD_DIR=/var/lib/${APP_NAME}/uploads/profile-pictures
 EOF
 
     say ".env created with db user \"root\" and random hashed password."

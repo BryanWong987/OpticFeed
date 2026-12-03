@@ -70,6 +70,9 @@ service-account*.json
 .netrc
 .npmrc
 
+# Directory storing user profile pictures
+uploads/profile-pictures
+
 
 # Some Next.js default .gitignore contents are included below
 

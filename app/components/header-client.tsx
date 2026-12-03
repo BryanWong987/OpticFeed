@@ -23,6 +23,12 @@ export default function HeaderClient({ username }: HeaderClientProps) {
         router.push(`/search?q=${encodeURIComponent(search)}`);
     }
 
+    const navLinkClass =
+        "text-sm text-muted transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-500 focus-visible:rounded-sm";
+
+    const navButtonClass =
+        "text-sm text-muted transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-500 focus-visible:rounded-sm";
+
     return (
         <header className="border-b border-border bg-background">
             <nav className="mx-auto flex max-w-7xl items-center justify-between gap-6 px-6 py-4">
@@ -30,7 +36,7 @@ export default function HeaderClient({ username }: HeaderClientProps) {
                 {/* Logo */}
                 <Link
                     href="/"
-                    className="shrink-0 text-2xl font-bold text-foreground transition-opacity hover:opacity-70"
+                    className="shrink-0 text-2xl font-bold text-foreground transition-opacity hover:opacity-70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-500 focus-visible:rounded-sm"
                 >
                     OpticFeed
                 </Link>
@@ -47,7 +53,7 @@ export default function HeaderClient({ username }: HeaderClientProps) {
                         onChange={(e) => setQuery(e.target.value)}
                         placeholder="Search OpticFeed Posts"
                         aria-label="Search"
-                        className="w-full rounded-lg border border-border bg-surface px-4 py-2 text-sm text-foreground placeholder:text-muted outline-none transition-colors focus:border-neutral-500 focus:ring-2 focus:ring-neutral-400/20"
+                        className="w-full rounded-lg border border-input-border bg-input-background px-4 py-2 text-sm text-foreground placeholder:text-placeholder outline-none transition-colors focus:border-neutral-500 focus:ring-2 focus:ring-neutral-400/20"
                     />
                 </form>
 
@@ -56,7 +62,7 @@ export default function HeaderClient({ username }: HeaderClientProps) {
 
                     <Link
                         href="/topics"
-                        className="text-sm text-muted transition-colors hover:text-foreground"
+                        className={navLinkClass}
                     >
                         Topics (temporary)
                     </Link>
@@ -65,7 +71,7 @@ export default function HeaderClient({ username }: HeaderClientProps) {
                         <>
                             <Link
                                 href="/settings"
-                                className="text-sm text-muted transition-colors hover:text-foreground"
+                                className={navLinkClass}
                             >
                                 {username}
                             </Link>
@@ -73,7 +79,7 @@ export default function HeaderClient({ username }: HeaderClientProps) {
                             <form action={logout}>
                                 <button
                                     type="submit"
-                                    className="text-sm text-muted transition-colors hover:text-foreground"
+                                    className={navButtonClass}
                                 >
                                     Logout
                                 </button>
@@ -83,14 +89,14 @@ export default function HeaderClient({ username }: HeaderClientProps) {
                         <>
                             <Link
                                 href="/login"
-                                className="text-sm text-muted transition-colors hover:text-foreground"
+                                className={navLinkClass}
                             >
                                 Login
                             </Link>
 
                             <Link
                                 href="/settings"
-                                className="text-sm text-muted transition-colors hover:text-foreground"
+                                className={navLinkClass}
                             >
                                 Settings
                             </Link>

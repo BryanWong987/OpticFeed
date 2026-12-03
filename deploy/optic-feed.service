@@ -38,7 +38,7 @@ NoNewPrivileges=true
 PrivateTmp=true
 ProtectSystem=strict
 ProtectHome=true
-ReadWritePaths=/opt/optic-feed/.next/cache
+ReadWritePaths=/opt/optic-feed/.next/cache /var/lib/optic-feed/uploads
 
 [Install]
 WantedBy=multi-user.target

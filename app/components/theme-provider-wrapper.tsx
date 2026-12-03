@@ -16,7 +16,10 @@ export default async function ThemeProviderWrapper({
     );
 
     return (
-        <ThemeProvider initialTheme={initialTheme}>
+        <ThemeProvider
+            key={user?.user_id ?? "guest"}
+            initialTheme={initialTheme}
+        >
             {children}
         </ThemeProvider>
     );
