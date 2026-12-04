@@ -66,7 +66,7 @@ async function TopicContent({
                     {article.title}
                 </h1>
 
-                <p className="whitespace-pre-wrap text-gray-700">
+                <p className="whitespace-pre-wrap text-foreground">
                     {article.topic_body}
                 </p>
 
@@ -88,7 +88,7 @@ async function TopicContent({
                 </h2>
 
                 {posts.length === 0 ? (
-                    <p className="text-gray-600">
+                    <p className="text-muted">
                         No posts have been created for this topic yet.
                     </p>
                 ) : (
@@ -99,7 +99,7 @@ async function TopicContent({
                                 className="rounded-lg bg-background p-6 shadow-md"
                             >
                                 {/* Post Type */}
-                                <span className="mb-2 inline-block rounded-full bg-blue-100 px-3 py-1 text-sm font-semibold text-blue-700">
+                                <span className="mb-2 inline-block rounded-full bg-blue-100 px-3 py-1 text-sm font-semibold text-blue-700 dark:bg-blue-950 dark:text-blue-300">
                                     {post.post_type}
                                 </span>
 
@@ -107,7 +107,7 @@ async function TopicContent({
                                 <h3 className="mb-3 text-xl font-bold">
                                     <Link
                                         href={`/topics/${article.slug}/posts/${post.post_id}`}
-                                        className="hover:text-blue-600 hover:underline"
+                                        className="hover:text-blue-600 hover:underline dark:hover:text-blue-400"
                                     >
                                         {post.title}
                                     </Link>
@@ -131,7 +131,7 @@ async function TopicContent({
                                                                 href={link}
                                                                 target="_blank"
                                                                 rel="noopener noreferrer"
-                                                                className="break-all text-blue-600 hover:underline"
+                                                                className="break-all text-blue-600 hover:underline dark:text-blue-400"
                                                             >
                                                                 {link}
                                                             </a>
@@ -142,12 +142,12 @@ async function TopicContent({
                                     )}
 
                                 {/* Post Body */}
-                                <p className="whitespace-pre-wrap text-gray-700">
+                                <p className="whitespace-pre-wrap text-foreground">
                                     {post.post_body}
                                 </p>
 
                                 {/* Post Statistics */}
-                                <div className="mt-5 flex gap-5 border-t pt-4 text-sm text-gray-500">
+                                <div className="mt-5 flex gap-5 border-t border-border pt-4 text-sm text-muted">
                                     <span>
                                         Views: {post.views}
                                     </span>

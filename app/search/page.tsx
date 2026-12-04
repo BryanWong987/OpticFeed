@@ -64,7 +64,7 @@ async function SearchResults({
                     name="q"
                     defaultValue={searchQuery}
                     placeholder="Search topics..."
-                    className="w-full p-3 border rounded-lg"
+                    className="w-full rounded-lg border border-input-border bg-input-background p-3 text-foreground placeholder:text-placeholder outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/30"
                 />
 
                 <button
@@ -82,11 +82,11 @@ async function SearchResults({
             )}
 
             {!searchQuery ? (
-                <p className="text-gray-500">
+                <p className="text-muted">
                     Enter a search term to find articles.
                 </p>
             ) : topics.length === 0 ? (
-                <p className="text-gray-500">
+                <p className="text-muted">
                     No topics were found.
                 </p>
             ) : (
@@ -95,13 +95,13 @@ async function SearchResults({
                         <Link
                             key={topic.topic_id}
                             href={`/topics/${topic.slug}`}
-                            className="block p-4 border rounded-lg hover:bg-gray-50"
+                            className="block rounded-lg border border-border bg-surface p-4 hover:bg-surface-secondary"
                         >
                             <h3 className="text-xl font-semibold">
                                 {topic.title}
                             </h3>
 
-                            <p className="mt-2 text-gray-600 line-clamp-2">
+                            <p className="mt-2 text-muted line-clamp-2">
                                 {topic.body}
                             </p>
                         </Link>

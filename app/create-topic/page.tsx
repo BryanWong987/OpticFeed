@@ -22,12 +22,12 @@ async function ProtectedTopicForm() {
     }
 
     return (
-        <div className="rounded-xl border border-gray-200 bg-background p-8 shadow-sm">
-            <h1 className="mb-2 text-3xl font-bold text-gray-900">
+        <div className="rounded-xl border border-border bg-surface p-8 shadow-sm">
+            <h1 className="mb-2 text-3xl font-bold text-foreground">
                 Suggest a News Topic
             </h1>
 
-            <p className="mb-8 text-gray-600">
+            <p className="mb-8 text-muted">
                 Have an idea for a news topic? Submit it below!
             </p>
 

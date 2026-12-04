@@ -4,7 +4,7 @@ import Link from "next/link";
 export default function Home() {
   return (
     // <div className="flex flex-col flex-3 items-center justify-center bg-zinc-200 font-sans dark:bg-black">
-    <main className="min-h-screen bg-background px-4 py-12">
+    <main className="min-h-screen bg-background px-4 py-12 text-foreground">
       <div className="mx-auto max-w-xl">
         <p className="font-bold text-2xl">
           Stay on top of current news.
@@ -23,7 +23,7 @@ export default function Home() {
         <Link href="/login">
           <button
             aria-label="Login Button"
-            className="rounded bg-gray-500 px-4 py-2 text-white hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
+            className="rounded bg-gray-500 px-4 py-2 text-white hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 focus:ring-offset-background"
           >
             Login/Sign Up
           </button>
@@ -38,11 +38,11 @@ export default function Home() {
 
       <h1 className="text-2xl font-bold text-center px-4 py-4">Trending Posts</h1>
       <div className="mx-auto max-w-3xl flex">
-        <article className="box-content h-30 w-3xl border-3 p-2">
-          <h1 className="max-w-base text-2xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
+        <article className="box-content h-30 w-3xl border-3 border-border bg-surface p-2">
+          <h1 className="max-w-base text-2xl font-semibold leading-10 tracking-tight">
             Death Row Inmate Survives Execution Sentence
           </h1>
-          <p className="max-w-base text-sm tracking-tight text-black dark:text-zinc-50">
+          <p className="max-w-base text-sm tracking-tight">
             Christa Pike was sentenced to death by lethal injection for murder. However, she survived
             and is now recovering in the hospital in critical condition.
           </p>
@@ -54,11 +54,11 @@ export default function Home() {
 
       <h1 className="text-2xl font-bold text-center px-4 py-4">Local Topics</h1>
       <div className="mx-auto max-w-3xl flex">
-        <article className="box-content h-30 w-3xl border-3 p-2">
-          <h1 className="max-w-base text-2xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
+        <article className="box-content h-30 w-3xl border-3 border-border bg-surface p-2">
+          <h1 className="max-w-base text-2xl font-semibold leading-10 tracking-tight">
             Nampa Tennis Club
           </h1>
-          <p className="max-w-base text-sm tracking-tight text-black dark:text-zinc-50">
+          <p className="max-w-base text-sm tracking-tight">
             All ages are welcome!
           </p>
         </article>
@@ -76,7 +76,7 @@ export default function Home() {
           <Link href="/create-topic">
             <button
               aria-label="Suggest Topic Button"
-              className="rounded bg-gray-500 px-4 py-2 text-white hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
+              className="rounded bg-gray-500 px-4 py-2 text-white hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 focus:ring-offset-background"
             >
               Suggest a Topic
             </button>

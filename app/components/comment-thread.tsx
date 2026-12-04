@@ -30,7 +30,7 @@ export default function CommentThread({
 }: CommentThreadProps) {
     if (comments.length === 0) {
         return (
-            <p className="text-gray-600">
+            <p className="text-muted">
                 No comments yet. Be the first to comment!
             </p>
         );
@@ -66,18 +66,18 @@ function CommentItem({
     return (
         <div className="space-y-3">
             <article className="rounded-lg bg-background p-5 shadow-sm">
-                <p className="mb-2 font-semibold text-gray-800">
+                <p className="mb-2 font-semibold text-foreground">
                     {comment.username}
                 </p>
 
-                <p className="whitespace-pre-wrap text-gray-700">
+                <p className="whitespace-pre-wrap text-foreground">
                     {comment.comment_body}
                 </p>
 
                 <button
                     type="button"
                     onClick={() => setShowReplyForm((previous) => !previous)}
-                    className="mt-3 text-sm font-semibold text-blue-600 hover:text-blue-800"
+                    className="mt-3 text-sm font-semibold text-blue-600 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300"
                 >
                     {showReplyForm ? "Cancel" : "Reply"}
                 </button>
@@ -92,7 +92,7 @@ function CommentItem({
             </article>
 
             {comment.replies.length > 0 && (
-                <div className="ml-5 space-y-3 border-l-2 border-gray-200 pl-4 sm:ml-8">
+                <div className="ml-5 space-y-3 border-l-2 border-border pl-4 sm:ml-8">
                     {comment.replies.map((reply) => (
                         <CommentItem
                             key={reply.comment_id}
@@ -151,17 +151,17 @@ function ReplyForm({
                 required
                 maxLength={2000}
                 placeholder="Write a reply..."
-                className="w-full rounded-lg border border-gray-300 p-3 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200"
+                className="w-full rounded-lg border border-input-border bg-input-background p-3 text-foreground placeholder:text-placeholder outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/30"
             />
 
             {state.errors?.comment_body && (
-                <p className="text-sm text-red-600">
+                <p className="text-sm text-red-600 dark:text-red-400">
                     {state.errors.comment_body[0]}
                 </p>
             )}
 
             {state.message && (
-                <p className="text-sm text-red-600">
+                <p className="text-sm text-red-600 dark:text-red-400">
                     {state.message}
                 </p>
             )}

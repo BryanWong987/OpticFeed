@@ -21,7 +21,7 @@ export default function TopicForm() {
             <div>
                 <label
                     htmlFor="title"
-                    className="mb-2 block font-semibold text-gray-800"
+                    className="mb-2 block font-semibold text-foreground"
                 >
                     Topic Name
                 </label>
@@ -33,11 +33,11 @@ export default function TopicForm() {
                     maxLength={100}
                     required
                     placeholder="Enter a topic name"
-                    className="w-full rounded-lg border border-gray-300 px-4 py-3 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
+                    className="w-full rounded-lg border border-input-border bg-input-background px-4 py-3 text-foreground placeholder:text-placeholder outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/30"
                 />
 
                 {state.errors?.title && (
-                    <p className="mt-1 text-sm text-red-600">
+                    <p className="mt-1 text-sm text-red-600 dark:text-red-400">
                         {state.errors.title[0]}
                     </p>
                 )}
@@ -45,12 +45,12 @@ export default function TopicForm() {
 
             {/* Topic Purpose */}
             <fieldset>
-                <legend className="mb-3 font-semibold text-gray-800">
+                <legend className="mb-3 font-semibold text-foreground">
                     Topic Purpose
                 </legend>
 
                 <div className="flex flex-col gap-3 sm:flex-row sm:gap-8">
-                    <label className="flex items-center gap-2 text-gray-700">
+                    <label className="flex items-center gap-2 text-foreground">
                         <input
                             type="radio"
                             name="topic_type"
@@ -61,7 +61,7 @@ export default function TopicForm() {
                         Networking
                     </label>
 
-                    <label className="flex items-center gap-2 text-gray-700">
+                    <label className="flex items-center gap-2 text-foreground">
                         <input
                             type="radio"
                             name="topic_type"
@@ -73,7 +73,7 @@ export default function TopicForm() {
                 </div>
 
                 {state.errors?.topic_type && (
-                    <p className="mt-1 text-sm text-red-600">
+                    <p className="mt-1 text-sm text-red-600 dark:text-red-400">
                         {state.errors.topic_type[0]}
                     </p>
                 )}
@@ -83,7 +83,7 @@ export default function TopicForm() {
             <div>
                 <label
                     htmlFor="topic_body"
-                    className="mb-2 block font-semibold text-gray-800"
+                    className="mb-2 block font-semibold text-foreground"
                 >
                     Topic Body
                 </label>
@@ -95,11 +95,11 @@ export default function TopicForm() {
                     maxLength={5000}
                     required
                     placeholder="Describe your suggested topic..."
-                    className="w-full resize-y rounded-lg border border-gray-300 px-4 py-3 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
+                    className="w-full resize-y rounded-lg border border-input-border bg-input-background px-4 py-3 text-foreground placeholder:text-placeholder outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/30"
                 />
 
                 {state.errors?.topic_body && (
-                    <p className="mt-1 text-sm text-red-600">
+                    <p className="mt-1 text-sm text-red-600 dark:text-red-400">
                         {state.errors.topic_body[0]}
                     </p>
                 )}
@@ -107,7 +107,7 @@ export default function TopicForm() {
 
             {/* General Error */}
             {state.message && (
-                <p className="text-sm text-red-600">
+                <p className="text-sm text-red-600 dark:text-red-400">
                     {state.message}
                 </p>
             )}

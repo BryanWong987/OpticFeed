@@ -39,7 +39,7 @@ export default function CommentForm({
             <div>
                 <label
                     htmlFor="comment_body"
-                    className="mb-2 block font-medium text-gray-700"
+                    className="mb-2 block font-medium text-foreground"
                 >
                     Add Your Comment
                 </label>
@@ -50,18 +50,18 @@ export default function CommentForm({
                     rows={2}
                     required
                     placeholder="Comment body"
-                    className="w-full rounded-lg border border-gray-300 p-3 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200"
+                    className="w-full rounded-lg border border-input-border bg-input-background p-3 text-foreground placeholder:text-placeholder outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/30"
                 />
 
                 {state.errors?.comment_body && (
-                    <p className="mt-1 text-sm text-red-600">
+                    <p className="mt-1 text-sm text-red-600 dark:text-red-400">
                         {state.errors.comment_body[0]}
                     </p>
                 )}
             </div>
 
             {state.message && (
-                <p className="text-sm text-red-600">
+                <p className="text-sm text-red-600 dark:text-red-400">
                     {state.message}
                 </p>
             )}

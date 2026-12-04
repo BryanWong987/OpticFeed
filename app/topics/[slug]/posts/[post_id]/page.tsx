@@ -95,12 +95,12 @@ async function PostContent({ params }: PostPageProps) {
             <article className="rounded-lg bg-background p-6 shadow-md">
 
                 {/* Parent Topic */}
-                <p className="mb-3 text-sm text-gray-500">
+                <p className="mb-3 text-sm text-muted">
                     Topic: {post.topic_title}
                 </p>
 
                 {/* Post Type */}
-                <span className="mb-3 inline-block rounded-full bg-blue-100 px-3 py-1 text-sm font-semibold text-blue-700">
+                <span className="mb-3 inline-block rounded-full bg-blue-100 px-3 py-1 text-sm font-semibold text-blue-700 dark:bg-blue-950 dark:text-blue-300">
                     {post.post_type}
                 </span>
 
@@ -110,7 +110,7 @@ async function PostContent({ params }: PostPageProps) {
                 </h1>
 
                 {/* Post Creator */}
-                <p className="mb-6 text-sm text-gray-500">
+                <p className="mb-6 text-sm text-muted">
                     Posted by {post.creator_username}
                 </p>
 
@@ -128,7 +128,7 @@ async function PostContent({ params }: PostPageProps) {
                                         href={link}
                                         target="_blank"
                                         rel="noopener noreferrer"
-                                        className="break-all text-blue-600 hover:underline"
+                                        className="break-all text-blue-600 hover:underline dark:text-blue-400"
                                     >
                                         {link}
                                     </a>
@@ -139,12 +139,12 @@ async function PostContent({ params }: PostPageProps) {
                 )}
 
                 {/* Post Body */}
-                <div className="whitespace-pre-wrap text-gray-700">
+                <div className="whitespace-pre-wrap text-foreground">
                     {post.post_body}
                 </div>
 
                 {/* Post Statistics */}
-                <div className="mt-6 flex gap-5 border-t pt-4 text-sm text-gray-500">
+                <div className="mt-6 flex gap-5 border-t border-border pt-4 text-sm text-muted">
                     <span>Views: {post.views}</span>
                     <span>Comments: {post.comments}</span>
                 </div>

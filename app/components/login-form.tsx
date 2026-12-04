@@ -9,14 +9,14 @@ export default function LoginForm() {
 
     return (
         <div className="w-full">
-            <div className="w-full max-w-md rounded-2xl border border-gray-200 bg-background p-8 shadow-lg">
+            <div className="w-full max-w-md rounded-2xl border border-border bg-surface p-8 shadow-lg">
 
                 {/* Heading */}
                 <div className="mb-8 text-center">
-                    <h1 className="text-3xl font-bold tracking-tight text-gray-900">
+                    <h1 className="text-3xl font-bold tracking-tight text-foreground">
                         Welcome Back
                     </h1>
-                    <p className="mt-2 text-sm text-gray-500">
+                    <p className="mt-2 text-sm text-muted">
                         Log in to your account.
                     </p>
                 </div>
@@ -25,7 +25,7 @@ export default function LoginForm() {
 
                     {/* Username */}
                     <div>
-                        <label htmlFor="username" className="mb-2 block text-sm font-medium text-gray-700">
+                        <label htmlFor="username" className="mb-2 block text-sm font-medium text-foreground">
                             Username
                         </label>
 
@@ -36,11 +36,11 @@ export default function LoginForm() {
                             placeholder="Enter your username"
                             required
                             maxLength={20}
-                            className="w-full rounded-lg border border-gray-300 bg-gray-50 px-4 py-3 text-gray-900 outline-none transition placeholder:text-gray-400 focus:border-blue-500 focus:bg-background focus:ring-2 focus:ring-blue-100"
+                            className="w-full rounded-lg border border-input-border bg-input-background px-4 py-3 text-foreground outline-none transition placeholder:text-placeholder focus:border-blue-500 focus:ring-2 focus:ring-blue-500/30"
                         />
 
                         {state?.errors?.username && (
-                            <p className="text-red-500 text-sm">
+                            <p className="text-red-500 text-sm dark:text-red-400">
                                 {state.errors.username.errors[0]}
                             </p>
                         )}
@@ -50,7 +50,7 @@ export default function LoginForm() {
                     <div>
                         <label
                             htmlFor="password"
-                            className="mb-2 block text-sm font-medium text-gray-700"
+                            className="mb-2 block text-sm font-medium text-foreground"
                         >
                             Password
                         </label>
@@ -61,10 +61,10 @@ export default function LoginForm() {
                             placeholder="Enter your password"
                             required
                             autoComplete="current-password"
-                            className="w-full rounded-lg border border-gray-300 bg-gray-50 px-4 py-3 text-gray-900 outline-none transition placeholder:text-gray-400 focus:border-blue-500 focus:bg-background focus:ring-2 focus:ring-blue-100"
+                            className="w-full rounded-lg border border-input-border bg-input-background px-4 py-3 text-foreground outline-none transition placeholder:text-placeholder focus:border-blue-500 focus:ring-2 focus:ring-blue-500/30"
                         />
                         {state?.errors?.password && (
-                            <p className="mt-2 text-sm text-red-600">
+                            <p className="mt-2 text-sm text-red-600 dark:text-red-400">
                                 {state.errors.password.errors}
                             </p>
                         )}
@@ -72,7 +72,7 @@ export default function LoginForm() {
 
                     {/* General Login Error */}
                     {state?.message && (
-                        <div className="rounded-lg bg-red-50 p-3 text-sm text-red-600">
+                        <div className="rounded-lg bg-red-50 p-3 text-sm text-red-600 dark:bg-red-950 dark:text-red-300">
                             {state.message}
                         </div>
                     )}
@@ -81,7 +81,7 @@ export default function LoginForm() {
                     <button
                         disabled={pending}
                         type="submit"
-                        className="w-full rounded-lg bg-blue-600 px-4 py-3 font-semibold text-white shadow-sm transition hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+                        className="w-full rounded-lg bg-blue-600 px-4 py-3 font-semibold text-white shadow-sm transition hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 focus:ring-offset-background disabled:cursor-not-allowed disabled:opacity-50"
                     >
                         {pending ? 'Logging in...' : 'Log In'}
                     </button>

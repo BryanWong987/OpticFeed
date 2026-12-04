@@ -34,7 +34,7 @@ export default function PostForm({ topicId }: PostFormProps) {
             <div>
                 <label
                     htmlFor="title"
-                    className="mb-2 block font-semibold text-gray-800"
+                    className="mb-2 block font-semibold text-foreground"
                 >
                     Post Title
                 </label>
@@ -46,11 +46,11 @@ export default function PostForm({ topicId }: PostFormProps) {
                     maxLength={200}
                     required
                     placeholder="Enter a post title"
-                    className="w-full rounded-lg border border-gray-300 px-4 py-3 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
+                    className="w-full rounded-lg border border-input-border bg-input-background px-4 py-3 text-foreground placeholder:text-placeholder outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/30"
                 />
 
                 {state.errors?.title && (
-                    <p className="mt-1 text-sm text-red-600">
+                    <p className="mt-1 text-sm text-red-600 dark:text-red-400">
                         {state.errors.title[0]}
                     </p>
                 )}
@@ -58,12 +58,12 @@ export default function PostForm({ topicId }: PostFormProps) {
 
             {/* Post Type */}
             <fieldset>
-                <legend className="mb-3 font-semibold text-gray-800">
+                <legend className="mb-3 font-semibold text-foreground">
                     Post Type
                 </legend>
 
                 <div className="flex flex-col gap-3 sm:flex-row sm:gap-8">
-                    <label className="flex items-center gap-2 text-gray-700">
+                    <label className="flex items-center gap-2 text-foreground">
                         <input
                             type="radio"
                             name="post_type"
@@ -76,7 +76,7 @@ export default function PostForm({ topicId }: PostFormProps) {
                         News
                     </label>
 
-                    <label className="flex items-center gap-2 text-gray-700">
+                    <label className="flex items-center gap-2 text-foreground">
                         <input
                             type="radio"
                             name="post_type"
@@ -90,7 +90,7 @@ export default function PostForm({ topicId }: PostFormProps) {
                 </div>
 
                 {state.errors?.post_type && (
-                    <p className="mt-1 text-sm text-red-600">
+                    <p className="mt-1 text-sm text-red-600 dark:text-red-400">
                         {state.errors.post_type[0]}
                     </p>
                 )}
@@ -101,7 +101,7 @@ export default function PostForm({ topicId }: PostFormProps) {
                 <div>
                     <label
                         htmlFor="news_links"
-                        className="mb-2 block font-semibold text-gray-800"
+                        className="mb-2 block font-semibold text-foreground"
                     >
                         News Links
                     </label>
@@ -112,11 +112,11 @@ export default function PostForm({ topicId }: PostFormProps) {
                         rows={3}
                         placeholder="Enter news links, one per line..."
                         required
-                        className="w-full resize-y rounded-lg border border-gray-300 px-4 py-3 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
+                        className="w-full resize-y rounded-lg border border-input-border bg-input-background px-4 py-3 text-foreground placeholder:text-placeholder outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/30"
                     />
 
                     {state.errors?.news_links && (
-                        <p className="mt-1 text-sm text-red-600">
+                        <p className="mt-1 text-sm text-red-600 dark:text-red-400">
                             {state.errors.news_links[0]}
                         </p>
                     )}
@@ -127,7 +127,7 @@ export default function PostForm({ topicId }: PostFormProps) {
             <div>
                 <label
                     htmlFor="post_body"
-                    className="mb-2 block font-semibold text-gray-800"
+                    className="mb-2 block font-semibold text-foreground"
                 >
                     Post Body
                 </label>
@@ -139,11 +139,11 @@ export default function PostForm({ topicId }: PostFormProps) {
                     maxLength={2000}
                     required
                     placeholder="Write your post..."
-                    className="w-full resize-y rounded-lg border border-gray-300 px-4 py-3 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
+                    className="w-full resize-y rounded-lg border border-input-border bg-input-background px-4 py-3 text-foreground placeholder:text-placeholder outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/30"
                 />
 
                 {state.errors?.post_body && (
-                    <p className="mt-1 text-sm text-red-600">
+                    <p className="mt-1 text-sm text-red-600 dark:text-red-400">
                         {state.errors.post_body[0]}
                     </p>
                 )}
@@ -151,7 +151,7 @@ export default function PostForm({ topicId }: PostFormProps) {
 
             {/* General Error */}
             {state.message && (
-                <p className="text-sm text-red-600">
+                <p className="text-sm text-red-600 dark:text-red-400">
                     {state.message}
                 </p>
             )}

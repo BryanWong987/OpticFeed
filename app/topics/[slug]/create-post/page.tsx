@@ -51,7 +51,7 @@ async function CreatePostContent({
                 Create a Post
             </h1>
 
-            <p className="mb-6 text-gray-600">
+            <p className="mb-6 text-muted">
                 Creating a post under:{" "}
                 <span className="font-semibold">
                     {topic.title}

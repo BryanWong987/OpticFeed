@@ -33,7 +33,7 @@ export default function RootLayout({
     <>
       <Suspense
         fallback={
-          <header className="border-b border-gray-200 bg-gray-200 px-6 py-4">
+          <header           className="border-b border-border bg-surface px-6 py-4">
             Loading...
           </header>
         }
