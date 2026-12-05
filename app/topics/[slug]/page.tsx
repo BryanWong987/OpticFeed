@@ -153,7 +153,7 @@ async function TopicContent({
                                     </span>
 
                                     <span>
-                                        Comments: {post.comments}
+                                        Comments: {post.num_comments}
                                     </span>
                                 </div>
                             </article>

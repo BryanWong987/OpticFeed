@@ -146,7 +146,7 @@ async function PostContent({ params }: PostPageProps) {
                 {/* Post Statistics */}
                 <div className="mt-6 flex gap-5 border-t border-border pt-4 text-sm text-muted">
                     <span>Views: {post.views}</span>
-                    <span>Comments: {post.comments}</span>
+                    <span>Comments: {post.num_comments}</span>
                 </div>
 
             </article>

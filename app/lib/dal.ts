@@ -38,6 +38,24 @@ export interface Post extends RowDataPacket {
     creator_username: string;
 }
 
+export interface HomePagePost extends RowDataPacket {
+    post_id: number;
+    post_type: "News" | "Discussion";
+    title: string;
+    post_body: string;
+    num_comments: number;
+    topic_slug: string;
+    topic_title: string;
+    creator_username: string;
+}
+
+export interface HomePageTopic extends RowDataPacket {
+    topic_id: number;
+    title: string;
+    slug: string;
+    topic_body: string;
+}
+
 
 export interface PostComment extends RowDataPacket {
     comment_id: number;
@@ -192,11 +210,13 @@ export async function deleteUserAccount(userId: number): Promise<void> {
             const postIds = postRows.map((row) => Number(row.post_id));
 
             const comments = new Map<number, number | null>();
+            const affectedPostIds = new Set<number>();
             const addComments = (rows: RowDataPacket[]): number[] => {
                 const addedIds: number[] = [];
 
                 for (const row of rows) {
                     const commentId = Number(row.comment_id);
+                    affectedPostIds.add(Number(row.post_id));
 
                     if (!comments.has(commentId)) {
                         comments.set(
@@ -211,7 +231,7 @@ export async function deleteUserAccount(userId: number): Promise<void> {
             };
 
             const [authoredCommentRows] = await connection.execute<RowDataPacket[]>(
-                `SELECT comment_id, parent_id
+                `SELECT comment_id, parent_id, post_id
                  FROM comments
                  WHERE user_id = ?`,
                 [userId]
@@ -221,7 +241,7 @@ export async function deleteUserAccount(userId: number): Promise<void> {
             for (let index = 0; index < postIds.length; index += 500) {
                 const ownedPostIds = postIds.slice(index, index + 500);
                 const [postCommentRows] = await connection.execute<RowDataPacket[]>(
-                    `SELECT comment_id, parent_id
+                    `SELECT comment_id, parent_id, post_id
                      FROM comments
                      WHERE post_id IN (${ownedPostIds.map(() => '?').join(', ')})`,
                     ownedPostIds
@@ -235,7 +255,7 @@ export async function deleteUserAccount(userId: number): Promise<void> {
                 for (let index = 0; index < frontier.length; index += 500) {
                     const parentIds = frontier.slice(index, index + 500);
                     const [childRows] = await connection.execute<RowDataPacket[]>(
-                        `SELECT comment_id, parent_id
+                        `SELECT comment_id, parent_id, post_id
                          FROM comments
                          WHERE parent_id IN (${parentIds.map(() => '?').join(', ')})`,
                         parentIds
@@ -301,6 +321,21 @@ export async function deleteUserAccount(userId: number): Promise<void> {
                 }
 
                 leaves = leaves.filter((commentId) => comments.has(commentId));
+            }
+
+            const affectedPostIdList = Array.from(affectedPostIds);
+            for (let index = 0; index < affectedPostIdList.length; index += 500) {
+                const postIdBatch = affectedPostIdList.slice(index, index + 500);
+                await connection.execute(
+                    `UPDATE posts
+                     SET num_comments = (
+                         SELECT COUNT(*)
+                         FROM comments c
+                         WHERE c.post_id = posts.post_id
+                     )
+                     WHERE post_id IN (${postIdBatch.map(() => '?').join(', ')})`,
+                    postIdBatch
+                );
             }
 
             await connection.execute(
@@ -555,12 +590,53 @@ export async function getPostsByTopicId(
             news_links,
             title,
             num_views,
-            num_comments,
+            (SELECT COUNT(*)
+             FROM comments c
+             WHERE c.post_id = posts.post_id) AS num_comments,
             post_body
          FROM posts
          WHERE topic_id = ?
          ORDER BY post_id DESC`,
         [topicId]
+    );
+
+    return rows;
+}
+
+// Retrieve recent posts and their topic and author for the homepage.
+export async function getHomePagePosts(): Promise<HomePagePost[]> {
+    const [rows] = await pool.execute<HomePagePost[]>(
+        `SELECT
+            p.post_id,
+            p.post_type,
+            p.title,
+            p.post_body,
+            (SELECT COUNT(*)
+             FROM comments c
+             WHERE c.post_id = p.post_id) AS num_comments,
+            t.slug AS topic_slug,
+            t.title AS topic_title,
+            a.username AS creator_username
+         FROM posts p
+         INNER JOIN topics t ON p.topic_id = t.topic_id
+         INNER JOIN accounts a ON p.creator_id = a.user_id
+         WHERE t.status = 'Published'
+         ORDER BY p.post_id DESC
+         LIMIT 5`
+    );
+
+    return rows;
+}
+
+// Retrieve published networking topics for the homepage.
+export async function getHomePageTopics(): Promise<HomePageTopic[]> {
+    const [rows] = await pool.execute<HomePageTopic[]>(
+        `SELECT topic_id, title, slug, topic_body
+         FROM topics
+         WHERE topic_type = 'Networking'
+         AND status = 'Published'
+         ORDER BY topic_id DESC
+         LIMIT 5`
     );
 
     return rows;
@@ -582,7 +658,9 @@ export async function getPostById(
             p.news_links,
             p.title,
             p.num_views,
-            p.num_comments,
+            (SELECT COUNT(*)
+             FROM comments c
+             WHERE c.post_id = p.post_id) AS num_comments,
             p.post_body,
             t.slug AS topic_slug,
             t.title AS topic_title,
