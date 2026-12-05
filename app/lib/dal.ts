@@ -175,6 +175,160 @@ export async function addAccount(
     return result.insertId;
 }
 
+// Delete an account and the content that depends on it.
+export async function deleteUserAccount(userId: number): Promise<void> {
+    const connection = await pool.getConnection();
+
+    try {
+        await connection.beginTransaction();
+
+        try {
+            const [postRows] = await connection.execute<RowDataPacket[]>(
+                `SELECT post_id
+                 FROM posts
+                 WHERE creator_id = ?`,
+                [userId]
+            );
+            const postIds = postRows.map((row) => Number(row.post_id));
+
+            const comments = new Map<number, number | null>();
+            const addComments = (rows: RowDataPacket[]): number[] => {
+                const addedIds: number[] = [];
+
+                for (const row of rows) {
+                    const commentId = Number(row.comment_id);
+
+                    if (!comments.has(commentId)) {
+                        comments.set(
+                            commentId,
+                            row.parent_id === null ? null : Number(row.parent_id)
+                        );
+                        addedIds.push(commentId);
+                    }
+                }
+
+                return addedIds;
+            };
+
+            const [authoredCommentRows] = await connection.execute<RowDataPacket[]>(
+                `SELECT comment_id, parent_id
+                 FROM comments
+                 WHERE user_id = ?`,
+                [userId]
+            );
+            let frontier = addComments(authoredCommentRows);
+
+            for (let index = 0; index < postIds.length; index += 500) {
+                const ownedPostIds = postIds.slice(index, index + 500);
+                const [postCommentRows] = await connection.execute<RowDataPacket[]>(
+                    `SELECT comment_id, parent_id
+                     FROM comments
+                     WHERE post_id IN (${ownedPostIds.map(() => '?').join(', ')})`,
+                    ownedPostIds
+                );
+                frontier.push(...addComments(postCommentRows));
+            }
+
+            while (frontier.length > 0) {
+                const nextFrontier: number[] = [];
+
+                for (let index = 0; index < frontier.length; index += 500) {
+                    const parentIds = frontier.slice(index, index + 500);
+                    const [childRows] = await connection.execute<RowDataPacket[]>(
+                        `SELECT comment_id, parent_id
+                         FROM comments
+                         WHERE parent_id IN (${parentIds.map(() => '?').join(', ')})`,
+                        parentIds
+                    );
+
+                    for (const row of childRows) {
+                        const commentId = Number(row.comment_id);
+
+                        if (!comments.has(commentId)) {
+                            comments.set(commentId, Number(row.parent_id));
+                            nextFrontier.push(commentId);
+                        }
+                    }
+                }
+
+                frontier = nextFrontier;
+            }
+
+            const childCounts = new Map<number, number>();
+            for (const commentId of comments.keys()) {
+                childCounts.set(commentId, 0);
+            }
+
+            for (const parentId of comments.values()) {
+                if (parentId !== null && comments.has(parentId)) {
+                    childCounts.set(
+                        parentId,
+                        (childCounts.get(parentId) ?? 0) + 1
+                    );
+                }
+            }
+
+            let leaves = Array.from(childCounts)
+                .filter(([, childCount]) => childCount === 0)
+                .map(([commentId]) => commentId);
+
+            while (comments.size > 0) {
+                if (leaves.length === 0) {
+                    throw new Error('Unable to safely delete account comments.');
+                }
+
+                for (let index = 0; index < leaves.length; index += 500) {
+                    const leafIds = leaves.slice(index, index + 500);
+                    await connection.execute(
+                        `DELETE FROM comments
+                         WHERE comment_id IN (${leafIds.map(() => '?').join(', ')})`,
+                        leafIds
+                    );
+
+                    for (const commentId of leafIds) {
+                        const parentId = comments.get(commentId);
+                        comments.delete(commentId);
+
+                        if (parentId !== null && parentId !== undefined && comments.has(parentId)) {
+                            const remainingChildren = (childCounts.get(parentId) ?? 0) - 1;
+                            childCounts.set(parentId, remainingChildren);
+
+                            if (remainingChildren === 0) {
+                                leaves.push(parentId);
+                            }
+                        }
+                    }
+                }
+
+                leaves = leaves.filter((commentId) => comments.has(commentId));
+            }
+
+            await connection.execute(
+                `DELETE FROM posts
+                 WHERE creator_id = ?`,
+                [userId]
+            );
+
+            const [result] = await connection.execute<ResultSetHeader>(
+                `DELETE FROM accounts
+                 WHERE user_id = ?`,
+                [userId]
+            );
+
+            if (result.affectedRows === 0) {
+                throw new Error('Account not found.');
+            }
+
+            await connection.commit();
+        } catch (error) {
+            await connection.rollback();
+            throw error;
+        }
+    } finally {
+        connection.release();
+    }
+}
+
 // Retrieve the currently authenticated account.
 export async function getCurrentUser(): Promise<Account | null> {
 

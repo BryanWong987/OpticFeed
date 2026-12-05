@@ -4,6 +4,7 @@ import { getCurrentUser } from "@/app/lib/dal";
 import AppearanceToggle from "./appearance-toggle";
 import PasswordForm from "./password-form";
 import ProfilePictureForm from "./profile-picture-form";
+import DeleteAccountForm from "./delete-account-form";
 
 export default function SettingsPage() {
     return (
@@ -64,24 +65,7 @@ async function SettingsContent() {
                 <div className="divide-y divide-border">
                     <PasswordForm />
 
-                    <div className="flex items-center justify-between gap-4 py-5">
-                        <div>
-                            <h3 className="font-medium text-foreground">
-                                Delete Account
-                            </h3>
-                            <p className="text-sm text-muted">
-                                Permanently delete your OpticFeed account.
-                            </p>
-                        </div>
-
-                        <button
-                            type="button"
-                            disabled
-                            className="shrink-0 rounded-md border border-red-300 px-4 py-2 text-sm font-medium text-red-400 opacity-70"
-                        >
-                            Delete Account
-                        </button>
-                    </div>
+                    <DeleteAccountForm />
                 </div>
             </section>
         </div>

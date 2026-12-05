@@ -3,16 +3,27 @@
 
 import bcrypt from 'bcrypt';
 import { z } from 'zod';
+import { redirect } from 'next/navigation';
 
 import { ChangePasswordSchema, ChangePasswordState } from '@/app/lib/definitions';
 
 import {
     getAuthUserById,
+    deleteUserAccount,
     updateUserPassword
 } from '@/app/lib/dal';
 
-import { verifySession } from '@/app/lib/session';
+import { deleteSession, verifySession } from '@/app/lib/session';
+import {
+    getProfilePictureDirectory,
+    isValidProfilePictureFilename,
+} from '@/app/lib/profile-picture';
+import { unlink } from 'node:fs/promises';
+import path from 'node:path';
 
+export type DeleteAccountState = {
+    message?: string;
+} | undefined;
 
 export async function changePassword(
     state: ChangePasswordState,
@@ -100,4 +111,82 @@ export async function changePassword(
             message: 'An error occurred while changing your password.',
         };
     }
+}
+
+export async function deleteAccount(
+    state: DeleteAccountState,
+    formData: FormData
+): Promise<DeleteAccountState> {
+    const session = await verifySession();
+
+    if (!session.isAuth || !session.userId) {
+        return {
+            message: 'You must be logged in to delete your account.',
+        };
+    }
+
+    const currentPassword = formData.get('currentPassword');
+    const confirmed = formData.get('confirmDeletion') === 'confirmed';
+
+    if (typeof currentPassword !== 'string' || currentPassword.length === 0) {
+        return {
+            message: 'Enter your current password to continue.',
+        };
+    }
+
+    if (!confirmed) {
+        return {
+            message: 'Confirm that you understand this action is permanent.',
+        };
+    }
+
+    let profilePicturePath: string | null;
+
+    try {
+        const user = await getAuthUserById(session.userId);
+
+        if (!user) {
+            return {
+                message: 'Unable to locate your account.',
+            };
+        }
+
+        const validPassword = await bcrypt.compare(
+            currentPassword,
+            user.password
+        );
+
+        if (!validPassword) {
+            return {
+                message: 'Your current password is incorrect.',
+            };
+        }
+
+        profilePicturePath = user.img_path;
+        await deleteUserAccount(session.userId);
+    } catch (error) {
+        console.error('Account deletion error:', error);
+
+        return {
+            message: 'An error occurred while deleting your account.',
+        };
+    }
+
+    if (profilePicturePath) {
+        const filename = profilePicturePath.split('/').pop();
+
+        if (
+            filename?.startsWith(`${session.userId}-`) &&
+            isValidProfilePictureFilename(filename)
+        ) {
+            try {
+                await unlink(path.join(getProfilePictureDirectory(), filename));
+            } catch (error) {
+                console.error('Profile picture cleanup error:', error);
+            }
+        }
+    }
+
+    await deleteSession();
+    redirect('/login');
 }
