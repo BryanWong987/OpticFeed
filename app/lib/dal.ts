@@ -64,6 +64,7 @@ export interface PostComment extends RowDataPacket {
     user_id: number;
     comment_body: string;
     username: string;
+    img_path: string | null;
 }
 
 
@@ -692,7 +693,8 @@ export async function getCommentsByPostId(
             c.post_id,
             c.user_id,
             c.comment_body,
-            a.username
+            a.username,
+            a.img_path
          FROM comments c
          INNER JOIN accounts a ON c.user_id = a.user_id
          WHERE c.post_id = ?

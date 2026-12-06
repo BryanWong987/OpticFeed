@@ -2,6 +2,7 @@
 "use client";
 
 import { useState, useActionState } from "react";
+import Image from "next/image";
 import {
     submitReply,
     type CommentFormState,
@@ -14,6 +15,7 @@ interface CommentNode {
     user_id: number;
     comment_body: string;
     username: string;
+    img_path: string | null;
     replies: CommentNode[];
 }
 
@@ -66,9 +68,41 @@ function CommentItem({
     return (
         <div className="space-y-3">
             <article className="rounded-lg bg-background p-5 shadow-sm">
-                <p className="mb-2 font-semibold text-foreground">
-                    {comment.username}
-                </p>
+                <div className="mb-3 flex items-center gap-3">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full bg-surface-secondary">
+                        {comment.img_path ? (
+                            <Image
+                                src={comment.img_path}
+                                alt={`${comment.username}'s profile picture`}
+                                width={40}
+                                height={40}
+                                unoptimized
+                                className="h-full w-full object-cover"
+                            />
+                        ) : (
+                            <svg
+                                xmlns="http://www.w3.org/2000/svg"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                strokeWidth="1.5"
+                                className="h-6 w-6 text-muted"
+                                aria-hidden="true"
+                            >
+                                <path
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
+                                    d="M20 21a8 8 0 0 0-16 0"
+                                />
+                                <circle cx="12" cy="8" r="4" />
+                            </svg>
+                        )}
+                    </div>
+
+                    <p className="font-semibold text-foreground">
+                        {comment.username}
+                    </p>
+                </div>
 
                 <p className="whitespace-pre-wrap text-foreground">
                     {comment.comment_body}

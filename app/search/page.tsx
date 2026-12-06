@@ -77,7 +77,7 @@ async function SearchResults({
 
             {searchQuery && (
                 <h2 className="text-xl font-semibold mb-4">
-                    Search results for: "{searchQuery}"
+                    Search results for: &quot;{searchQuery}&quot;
                 </h2>
             )}
 
