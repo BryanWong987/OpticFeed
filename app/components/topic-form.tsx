@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useState } from "react";
 import {
     submitTopic,
     type TopicFormState,
@@ -13,6 +13,7 @@ export default function TopicForm() {
         submitTopic,
         initialState
     );
+    const [topicType, setTopicType] = useState("");
 
     return (
         <form action={formAction} className="space-y-6">
@@ -49,12 +50,23 @@ export default function TopicForm() {
                     Topic Purpose
                 </legend>
 
+                <ul className="mb-3 list-disc space-y-1 pl-5 text-sm text-foreground">
+                    <li>
+                        <strong>Networking</strong> topics are designed to connect with other people with similar interests.
+                    </li>
+                    <li>
+                        <strong>Informative</strong> topics are best for current events and news, designed for discussion about the topic.
+                    </li>
+                </ul>
+
                 <div className="flex flex-col gap-3 sm:flex-row sm:gap-8">
                     <label className="flex items-center gap-2 text-foreground">
                         <input
                             type="radio"
                             name="topic_type"
                             value="Networking"
+                            checked={topicType === "Networking"}
+                            onChange={() => setTopicType("Networking")}
                             required
                             className="h-4 w-4 accent-blue-600"
                         />
@@ -66,11 +78,19 @@ export default function TopicForm() {
                             type="radio"
                             name="topic_type"
                             value="Informative"
+                            checked={topicType === "Informative"}
+                            onChange={() => setTopicType("Informative")}
                             className="h-4 w-4 accent-blue-600"
                         />
                         Informative
                     </label>
                 </div>
+
+                {topicType === "Informative" && (
+                    <p className="mt-2 text-sm text-foreground">
+                        Note: Informative topics will remain pending until three other users show interest.
+                    </p>
+                )}
 
                 {state.errors?.topic_type && (
                     <p className="mt-1 text-sm text-red-600 dark:text-red-400">

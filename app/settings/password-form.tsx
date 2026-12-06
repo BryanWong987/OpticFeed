@@ -153,7 +153,7 @@ export default function PasswordForm() {
                         <button
                             type="submit"
                             disabled={pending}
-                            className="rounded-md bg-accent px-5 py-2 text-sm font-medium text-white transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
+                            className="rounded-md border border-border bg-accent px-5 py-2 text-sm font-medium text-gray-900 dark:text-white transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
                         >
                             {pending ? 'Updating...' : 'Update Password'}
                         </button>
