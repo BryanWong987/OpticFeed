@@ -2,7 +2,16 @@
 
 import { z } from "zod";
 import { redirect } from "next/navigation";
-import { getCurrentUser, addTopic } from "@/app/lib/dal";
+import { revalidatePath } from "next/cache";
+import {
+    getCurrentUser,
+    addTopic,
+    incrementTopicInterest,
+} from "@/app/lib/dal";
+
+const ShowInterestSchema = z.object({
+    topic_id: z.coerce.number().int().positive(),
+});
 
 const TopicSchema = z.object({
     title: z.string()
@@ -69,4 +78,23 @@ export async function submitTopic(
     }
 
     redirect("/topics");
+}
+
+export async function showInterest(formData: FormData): Promise<void> {
+    const user = await getCurrentUser();
+
+    if (!user) {
+        redirect("/login");
+    }
+
+    const validatedFields = ShowInterestSchema.safeParse({
+        topic_id: formData.get("topic_id"),
+    });
+
+    if (!validatedFields.success) {
+        throw new Error("Invalid topic ID.");
+    }
+
+    await incrementTopicInterest(validatedFields.data.topic_id, user.user_id);
+    revalidatePath("/search");
 }

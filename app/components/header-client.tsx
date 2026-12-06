@@ -20,7 +20,7 @@ export default function HeaderClient({ username }: HeaderClientProps) {
 
         if (!search) return;
 
-        router.push(`/search?q=${encodeURIComponent(search)}`);
+        router.push(`/search?q=${encodeURIComponent(search)}&type=posts`);
     }
 
     const navLinkClass =

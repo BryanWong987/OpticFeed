@@ -15,13 +15,17 @@ This project requires:
 3. Create a .env file containing your user credentials and MySQL Server configurations (see .env.example for values to fill in)
 4. Clone this repository on your machine
 5. Open a terminal (WSL or Git Bash for Windows) and navigate to this project directory
-6. Run this project by calling the script:
+6. For an existing database, apply pending schema migrations before starting the app:
+```
+npm run db:migrate
+```
+7. Run this project by calling the script:
 ```
 ./start.sh
 ```
 NOTE: The script must be run as an administrator (once) in order to start the MySQL server.
 
-5. Navigate to http://localhost:3000 on a browser.
+8. Navigate to http://localhost:3000 on a browser.
 
 See start.sh for a list of optional parameters, such as setting the port number for the website to run on.
 

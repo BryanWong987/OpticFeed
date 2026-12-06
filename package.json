@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "eslint",
     "seed": "tsx --env-file=.env database/seed-db.ts seed",
-    "db:reset": "tsx --env-file=.env database/seed-db.ts reset"
+    "db:reset": "tsx --env-file=.env database/seed-db.ts reset",
+    "db:migrate": "tsx --env-file=.env database/migrations/20261205-add-topic-interested-users.ts"
   },
   "dependencies": {
     "bcrypt": "^6.0.0",

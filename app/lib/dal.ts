@@ -482,6 +482,34 @@ export async function addTopic(
     return result.insertId;
 }
 
+export async function incrementTopicInterest(
+    topicId: number,
+    userId: number
+): Promise<void> {
+    await pool.execute<ResultSetHeader>(
+        `UPDATE topics
+         SET status = CASE
+                 WHEN COALESCE(interested_count, 0) + 1 >= 3 THEN 'Published'
+                 ELSE status
+             END,
+             interested_count = COALESCE(interested_count, 0) + 1,
+             interested_users = JSON_ARRAY_APPEND(
+                 COALESCE(interested_users, JSON_ARRAY()),
+                 '$',
+                 ?
+             )
+         WHERE topic_id = ?
+           AND topic_type = 'Informative'
+           AND status = 'Pending'
+           AND COALESCE(interested_count, 0) < 3
+           AND NOT JSON_CONTAINS(
+               COALESCE(interested_users, JSON_ARRAY()),
+               CAST(? AS JSON)
+           )`,
+        [userId, topicId, userId]
+    );
+}
+
 export async function addPost(
     userId: number,
     topicId: number,

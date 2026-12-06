@@ -52,6 +52,33 @@ async function seedAccounts(pool: Pool) {
          ON DUPLICATE KEY UPDATE user_id = user_id`,
         ['Contrarian', 'c@example.com', hashPassword]
     );
+
+    await runQuery(
+        pool,
+        'Insert sample account User1',
+        `INSERT INTO accounts (username, email, password)
+         VALUES (?, ?, ?)
+         ON DUPLICATE KEY UPDATE user_id = user_id`,
+        ['User1', 'user1@example.com', hashPassword]
+    );
+
+    await runQuery(
+        pool,
+        'Insert sample account User2',
+        `INSERT INTO accounts (username, email, password)
+         VALUES (?, ?, ?)
+         ON DUPLICATE KEY UPDATE user_id = user_id`,
+        ['User2', 'user2@example.com', hashPassword]
+    );
+
+    await runQuery(
+        pool,
+        'Insert sample account User3',
+        `INSERT INTO accounts (username, email, password)
+         VALUES (?, ?, ?)
+         ON DUPLICATE KEY UPDATE user_id = user_id`,
+        ['User3', 'user3@example.com', hashPassword]
+    );
 }
 
 async function seedTopics(pool: Pool) {
@@ -65,6 +92,7 @@ async function seedTopics(pool: Pool) {
             slug VARCHAR(150) UNIQUE NOT NULL,
             status VARCHAR(10) NOT NULL,
             interested_count INT,
+            interested_users JSON NOT NULL DEFAULT (JSON_ARRAY()),
             topic_body VARCHAR(2000)
         )`
     );
