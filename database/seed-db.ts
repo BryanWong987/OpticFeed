@@ -343,9 +343,17 @@ async function resetDatabase(pool: Pool) {
 async function main() {
     const action = process.argv[2];
 
-    if (action !== 'seed' && action !== 'reset') {
+    if (action !== 'seed' && action !== 'reset' && action !== 'test-seed') {
         console.error(
-            'Please specify an action: "seed" or "reset".'
+            'Please specify an action: "seed", "reset", or "test-seed".'
+        );
+        process.exitCode = 1;
+        return;
+    }
+
+    if (action === 'test-seed' && process.env.DB_NAME !== 'opticfeed_test') {
+        console.error(
+            'Test seeding is restricted to the opticfeed_test database.'
         );
         process.exitCode = 1;
         return;

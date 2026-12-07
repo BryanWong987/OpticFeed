@@ -48,3 +48,42 @@ sudo bash deploy/setup-ec2.sh
 ./deploy/deploy.sh -h <PUBLIC-IP> -i ~/(path to key)/mykey.pem
 ```
 6. Navigate to your public IP website to view the project.
+
+
+## Testing
+
+The project has unit/component tests with Jest and React Testing Library, and browser end-to-end tests with Playwright.
+
+### One-time setup
+
+1. Install the project dependencies with `npm install`.
+2. Install the Playwright Chromium browser:
+   ```
+   npx playwright install chromium
+   ```
+3. Create a dedicated MySQL database and user (for example, in MySQL Workbench):
+   ```
+   CREATE DATABASE opticfeed_test;
+   CREATE USER 'opticfeed_test'@'localhost' IDENTIFIED BY 'choose-a-test-only-password';
+   GRANT ALL PRIVILEGES ON opticfeed_test.* TO 'opticfeed_test'@'localhost';
+   ```
+   Do not point test settings at your development or production database.
+4. Copy `.env.test.example` to `.env.test` and fill in the test database credentials. Keep `.env.test` private; it is ignored by Git.
+
+The seed command refuses to run unless `DB_NAME` is exactly `opticfeed_test`. It creates or seeds the test schema without resetting any database.
+
+### Run tests
+
+Run focused unit/component tests:
+```
+npm run test:unit
+```
+
+Seed the isolated test database and run Playwright journeys:
+```
+npm run test:e2e
+```
+
+The E2E command builds the app with test-only environment settings before starting the production server.
+
+The browser tests use the seeded `user123` account (`Password_123`) and clean up records and profile-picture files they create.

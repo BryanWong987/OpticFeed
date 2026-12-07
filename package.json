@@ -7,6 +7,11 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
+    "test:unit": "jest --runInBand",
+    "db:seed:test": "dotenv -o -e .env.test -- tsx database/seed-db.ts test-seed",
+    "build:test": "dotenv -o -e .env.test -- next build",
+    "test:e2e": "npm run db:seed:test && npm run build:test && dotenv -o -e .env.test -- playwright test",
+    "test:e2e:server": "dotenv -o -e .env.test -- next start --hostname 127.0.0.1 --port 3010",
     "seed": "tsx --env-file=.env database/seed-db.ts seed",
     "db:reset": "tsx --env-file=.env database/seed-db.ts reset",
     "db:migrate": "tsx --env-file=.env database/migrations/20261205-add-topic-interested-users.ts"
@@ -21,13 +26,21 @@
     "tsx": "^4.23.15"
   },
   "devDependencies": {
+    "@playwright/test": "^1.65.2",
     "@tailwindcss/turbopack": "^4",
+    "@testing-library/jest-dom": "^8.0.0",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.14",
     "@types/bcrypt": "^6.0.0",
+    "@types/jest": "^30.0.0",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "dotenv-cli": "^11.1.0",
     "eslint": "^9",
     "eslint-config-next": "16.5.0",
+    "jest": "^30.5.2",
+    "jest-environment-jsdom": "^30.5.2",
     "tailwindcss": "^4",
     "typescript": "^5"
   }

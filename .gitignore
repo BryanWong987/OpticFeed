@@ -31,6 +31,7 @@ typings/
 !.env.example
 !.env.sample
 !.env.template
+!.env.test.example
 
 # Next.js build output
 .next
@@ -72,12 +73,15 @@ service-account*.json
 
 # Directory storing user profile pictures
 uploads/profile-pictures
+uploads/profile-pictures-test
 
 
 # Some Next.js default .gitignore contents are included below
 
 # testing
 /coverage
+/playwright-report
+/test-results
 
 # next.js
 /.next/
