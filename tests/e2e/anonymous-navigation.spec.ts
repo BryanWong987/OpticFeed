@@ -9,10 +9,13 @@ test("anonymous users can browse public content but protected pages require logi
     await expect(page.getByRole("heading", { name: "Search News" })).toBeVisible();
     await page.getByRole("link", { name: "Death Row" }).click();
     await expect(page.getByRole("heading", { name: "Death Row" })).toBeVisible();
+    await expect(page.getByRole("link", { name: "Create Post" })).toHaveCount(0);
 
     await page.getByRole("link", { name: "Execution Negligence" }).click();
     await expect(page.getByRole("heading", { name: "Execution Negligence" })).toBeVisible();
-    await expect(page.getByLabel("Add Your Comment")).toBeVisible();
+    await expect(page.getByLabel("Add Your Comment")).not.toBeVisible();
+    await expect(page.getByRole("button", { name: "Reply" })).toHaveCount(0);
+    await expect(page.getByRole("link", { name: "Log in" })).toBeVisible();
 
     await page.goto("/");
     await page.waitForLoadState("networkidle");

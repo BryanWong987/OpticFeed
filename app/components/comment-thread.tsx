@@ -23,12 +23,14 @@ interface CommentThreadProps {
     comments: CommentNode[];
     postId: number;
     topicSlug: string;
+    isAuthenticated: boolean;
 }
 
 export default function CommentThread({
     comments,
     postId,
     topicSlug,
+    isAuthenticated,
 }: CommentThreadProps) {
     if (comments.length === 0) {
         return (
@@ -46,6 +48,7 @@ export default function CommentThread({
                     comment={comment}
                     postId={postId}
                     topicSlug={topicSlug}
+                    isAuthenticated={isAuthenticated}
                 />
             ))}
         </div>
@@ -56,12 +59,14 @@ interface CommentItemProps {
     comment: CommentNode;
     postId: number;
     topicSlug: string;
+    isAuthenticated: boolean;
 }
 
 function CommentItem({
     comment,
     postId,
     topicSlug,
+    isAuthenticated,
 }: CommentItemProps) {
     const [showReplyForm, setShowReplyForm] = useState(false);
 
@@ -108,15 +113,17 @@ function CommentItem({
                     {comment.comment_body}
                 </p>
 
-                <button
-                    type="button"
-                    onClick={() => setShowReplyForm((previous) => !previous)}
-                    className="mt-3 text-sm font-semibold text-blue-600 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300"
-                >
-                    {showReplyForm ? "Cancel" : "Reply"}
-                </button>
+                {isAuthenticated && (
+                    <button
+                        type="button"
+                        onClick={() => setShowReplyForm((previous) => !previous)}
+                        className="mt-3 text-sm font-semibold text-blue-600 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300"
+                    >
+                        {showReplyForm ? "Cancel" : "Reply"}
+                    </button>
+                )}
 
-                {showReplyForm && (
+                {isAuthenticated && showReplyForm && (
                     <ReplyForm
                         postId={postId}
                         parentId={comment.comment_id}
@@ -133,6 +140,7 @@ function CommentItem({
                             comment={reply}
                             postId={postId}
                             topicSlug={topicSlug}
+                            isAuthenticated={isAuthenticated}
                         />
                     ))}
                 </div>

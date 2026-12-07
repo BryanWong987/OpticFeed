@@ -84,9 +84,11 @@ async function SearchResults({
     }
 
     let pendingTopics: PendingTopic[] = [];
+    let isAuthenticated = false;
 
     if (searchQuery && selectedTypes.includes("topics")) {
         const currentUser = await getCurrentUser();
+        isAuthenticated = Boolean(currentUser);
         const [rows] = await pool.execute(
             `SELECT topic_id, title, slug, topic_body,
                     COALESCE(interested_count, 0) AS interested_count,
@@ -251,22 +253,34 @@ async function SearchResults({
                                             <p className="mt-3 text-sm text-muted">
                                                 Interested: {topic.interested_count} / 3
                                             </p>
-                                            <form action={showInterest} className="mt-3">
-                                                <input
-                                                    type="hidden"
-                                                    name="topic_id"
-                                                    value={topic.topic_id}
-                                                />
-                                                <button
-                                                    type="submit"
-                                                    disabled={topic.is_interested === 1}
-                                                    className="rounded-lg bg-blue-600 px-4 py-2 text-white hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-60"
-                                                >
-                                                    {topic.is_interested === 1
-                                                        ? "Interested"
-                                                        : "Show Interest"}
-                                                </button>
-                                            </form>
+                                            {isAuthenticated ? (
+                                                <form action={showInterest} className="mt-3">
+                                                    <input
+                                                        type="hidden"
+                                                        name="topic_id"
+                                                        value={topic.topic_id}
+                                                    />
+                                                    <button
+                                                        type="submit"
+                                                        disabled={topic.is_interested === 1}
+                                                        className="rounded-lg bg-blue-600 px-4 py-2 text-white hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-60"
+                                                    >
+                                                        {topic.is_interested === 1
+                                                            ? "Interested"
+                                                            : "Show Interest"}
+                                                    </button>
+                                                </form>
+                                            ) : (
+                                                <p className="mt-3 text-sm text-muted">
+                                                    <Link
+                                                        href="/login"
+                                                        className="text-blue-600 hover:underline dark:text-blue-400"
+                                                    >
+                                                        Log in
+                                                    </Link>{" "}
+                                                    to show interest.
+                                                </p>
+                                            )}
                                         </article>
                                     ))}
                                 </div>

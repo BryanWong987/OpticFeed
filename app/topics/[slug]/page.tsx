@@ -5,6 +5,7 @@ import Link from "next/link";
 
 import {
     getPostsByTopicId,
+    getCurrentUser,
     type Post
 } from "@/app/lib/dal";
 
@@ -56,7 +57,10 @@ async function TopicContent({
 
     const article = articles[0];
 
-    const posts = await getPostsByTopicId(article.topic_id);
+    const [posts, currentUser] = await Promise.all([
+        getPostsByTopicId(article.topic_id),
+        getCurrentUser(),
+    ]);
 
     return (
         <>
@@ -70,15 +74,26 @@ async function TopicContent({
                     {article.topic_body}
                 </p>
 
-                {/* Create Post Button */}
-                <div className="mt-6">
-                    <Link
-                        href={`/topics/${article.slug}/create-post`}
-                        className="inline-block rounded-lg bg-blue-600 px-6 py-3 font-semibold text-white transition hover:bg-blue-700"
-                    >
-                        Create Post
-                    </Link>
-                </div>
+                {currentUser ? (
+                    <div className="mt-6">
+                        <Link
+                            href={`/topics/${article.slug}/create-post`}
+                            className="inline-block rounded-lg bg-blue-600 px-6 py-3 font-semibold text-white transition hover:bg-blue-700"
+                        >
+                            Create Post
+                        </Link>
+                    </div>
+                ) : (
+                    <p className="mt-6 text-muted">
+                        <Link
+                            href="/login"
+                            className="text-blue-600 hover:underline dark:text-blue-400"
+                        >
+                            Log in
+                        </Link>{" "}
+                        to create a post.
+                    </p>
+                )}
             </article>
 
             {/* Topic Posts */}

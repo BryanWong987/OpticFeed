@@ -7,6 +7,7 @@ import CommentThread from "@/app/components/comment-thread";
 import {
     getPostById,
     getCommentsByPostId,
+    getCurrentUser,
     type PostComment,
 } from "@/app/lib/dal";
 
@@ -80,7 +81,10 @@ async function PostContent({ params }: PostPageProps) {
     }
 
     // Retrieve comments
-    const allComments = await getCommentsByPostId(post.post_id);
+    const [allComments, currentUser] = await Promise.all([
+        getCommentsByPostId(post.post_id),
+        getCurrentUser(),
+    ]);
     const comments = buildCommentTree(allComments);
 
     // Split news links into individual URLs.
@@ -157,17 +161,27 @@ async function PostContent({ params }: PostPageProps) {
                     Comments ({allComments.length})
                 </h2>
 
-                <div className="mb-8 rounded-lg bg-background p-5 shadow-sm">
-                    <CommentForm
-                        postId={post.post_id}
-                        topicSlug={post.topic_slug}
-                    />
-                </div>
+                {currentUser ? (
+                    <div className="mb-8 rounded-lg bg-background p-5 shadow-sm">
+                        <CommentForm
+                            postId={post.post_id}
+                            topicSlug={post.topic_slug}
+                        />
+                    </div>
+                ) : (
+                    <p className="mb-8 text-muted">
+                        <a className="text-blue-600 hover:underline dark:text-blue-400" href="/login">
+                            Log in
+                        </a>{" "}
+                        to add a comment.
+                    </p>
+                )}
 
                 <CommentThread
                     comments={comments}
                     postId={post.post_id}
                     topicSlug={post.topic_slug}
+                    isAuthenticated={Boolean(currentUser)}
                 />
             </section>
 
