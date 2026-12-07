@@ -8,10 +8,12 @@
 #   ./deploy/deploy.sh -h 54.12.34.56 -i ~/keys/webdev.pem
 #
 # What it does:
-#   1. rsync the source to /opt/optic-feed on the server (node_modules, .git,
-#      .nexxt, and your local data file are left behind).
-#   2. Install production dependencies there.
-#   3. Restart the systemd service.
+#   1. Run unit and E2E tests locally (requires .env.test and its dedicated
+#      opticfeed_test database).
+#   2. rsync the source to /opt/optic-feed on the server (node_modules, .git,
+#      build output, and local-only data are left behind).
+#   3. Install production dependencies there.
+#   4. Restart the systemd service.
 #
 # Options:
 #   -h HOST   public IP or DNS name of the instance   (required)
@@ -63,8 +65,16 @@ fi
 
 TARGET="${REMOTE_USER}@${REMOTE_HOST}"
 
-# echo "==> Running tests before deploying"
-# npm test
+echo "==> Running unit tests before deploying"
+npm run test:unit
+
+[ -f .env.test ] || {
+    echo "ERROR: .env.test is required for E2E tests. Copy .env.test.example and configure the dedicated opticfeed_test database." >&2
+    exit 1
+}
+
+echo "==> Running E2E tests before deploying"
+npm run test:e2e
 
 echo "==> Copying files to ${TARGET}:${REMOTE_DIR}"
 # --delete removes files on the server that you deleted locally, so the server
@@ -74,6 +84,9 @@ rsync -az --delete \
     --exclude '.git' \
     --exclude 'node_modules' \
     --exclude 'data' \
+    --exclude '.env.test' \
+    --exclude 'uploads/profile-pictures' \
+    --exclude 'uploads/profile-pictures-test' \
     --exclude '.DS_Store' \
     --exclude '*.log' \
     --exclude '.next' \

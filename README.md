@@ -47,6 +47,7 @@ sudo bash deploy/setup-ec2.sh
 ```
 ./deploy/deploy.sh -h <PUBLIC-IP> -i ~/(path to key)/mykey.pem
 ```
+The deploy script runs unit and E2E tests before copying files. Configure `.env.test` with the dedicated `opticfeed_test` database and install the Playwright Chromium browser first; a test failure prevents deployment.
 6. Navigate to your public IP website to view the project.
 
 
