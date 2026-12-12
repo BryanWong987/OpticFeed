@@ -5,7 +5,6 @@ import { Suspense } from "react";
 
 type Status = "pending" | "approved";
 
-// TODO change interface field names to match database field names
 interface Topic {
     topic_id: number;
     type: string;

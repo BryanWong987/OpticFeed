@@ -1,8 +1,9 @@
 
 import { Suspense } from "react";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import pool from "@/app/lib/db";
 import PostForm from "@/app/components/post-form";
+import { getCurrentUser } from "@/app/lib/dal";
 
 interface Topic {
     topic_id: number;
@@ -28,6 +29,13 @@ async function CreatePostContent({
 }: {
     params: Promise<{ slug: string }>;
 }) {
+    const user = await getCurrentUser();
+    
+    // Redirect users who are not logged in.
+    if (!user) {
+        redirect("/login");
+    }
+
     const { slug } = await params;
 
     const [rows] = await pool.execute(
@@ -42,8 +50,6 @@ async function CreatePostContent({
     }
 
     const topic = topics[0];
-
-    // TODO: restrict post creation to only users since it requires a user
     
     return (
         <section className="rounded-lg bg-background p-6 shadow-md">

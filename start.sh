@@ -286,8 +286,6 @@ elif [ ! -f "$INSTALL_MARKER" ] || [ package-lock.json -nt "$INSTALL_MARKER" ]; 
     npm install
 fi
 
-# TODO setup MySQL database and populate tables with initial data
-
 # Start the MySQL server and create the database
 echo "Starting the MySQL Server..."
 start_mysql
