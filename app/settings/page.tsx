@@ -1,5 +1,4 @@
 import { Suspense } from "react";
-import { redirect } from "next/navigation";
 import { getCurrentUser } from "@/app/lib/dal";
 import AppearanceToggle from "./appearance-toggle";
 import PasswordForm from "./password-form";
@@ -23,10 +22,6 @@ export default function SettingsPage() {
 async function SettingsContent() {
     const user = await getCurrentUser();
 
-    if (!user) {
-        redirect("/login");
-    }
-
     return (
         <div className="space-y-8">
             {/* Preferences */}
@@ -49,25 +44,26 @@ async function SettingsContent() {
                 </div>
             </section>
 
-            {/* Account */}
-            <section className="rounded-lg border border-border bg-surface p-6 shadow-md">
-                <h2 className="mb-6 text-xl font-semibold text-foreground">
-                    Account
-                </h2>
+            {user && (
+                <section className="rounded-lg border border-border bg-surface p-6 shadow-md">
+                    <h2 className="mb-6 text-xl font-semibold text-foreground">
+                        Account
+                    </h2>
 
-                {/* Profile picture */}
-                <ProfilePictureForm
-                    username={user.username}
-                    imgPath={user.img_path}
-                />
+                    {/* Profile picture */}
+                    <ProfilePictureForm
+                        username={user.username}
+                        imgPath={user.img_path}
+                    />
 
-                {/* Account actions */}
-                <div className="divide-y divide-border">
-                    <PasswordForm />
+                    {/* Account actions */}
+                    <div className="divide-y divide-border">
+                        <PasswordForm />
 
-                    <DeleteAccountForm />
-                </div>
-            </section>
+                        <DeleteAccountForm />
+                    </div>
+                </section>
+            )}
         </div>
     );
 }

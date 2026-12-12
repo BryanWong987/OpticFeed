@@ -64,7 +64,7 @@ export default function HeaderClient({ username }: HeaderClientProps) {
                         href="/topics"
                         className={navLinkClass}
                     >
-                        Topics (temporary)
+                        Topics
                     </Link>
 
                     {username ? (

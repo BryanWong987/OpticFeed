@@ -17,7 +17,14 @@ test.afterAll(async () => {
 test("a logged-in user can create a topic and post and revisit both", async ({ page }) => {
     await loginAsTestUser(page);
 
-    await page.getByRole("link", { name: "Suggest Topic Button" }).click();
+    await page.goto("/topics");
+    const suggestTopicLink = page.getByRole("link", {
+        name: "Suggest a Topic",
+        exact: true,
+    });
+    await expect(suggestTopicLink).toBeVisible();
+    await suggestTopicLink.click();
+
     createdTopicTitle = `e2e-test-${randomUUID()}`;
     await page.getByLabel("Topic Name").fill(createdTopicTitle);
     await page.getByRole("radio", { name: "Networking" }).check();

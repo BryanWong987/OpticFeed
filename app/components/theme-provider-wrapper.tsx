@@ -1,4 +1,5 @@
 
+import { cookies } from "next/headers";
 import { getCurrentUser, getThemeFromPreferences } from "@/app/lib/dal";
 import ThemeProvider from "@/app/components/theme-provider";
 
@@ -10,10 +11,13 @@ export default async function ThemeProviderWrapper({
     children: ReactNode;
 }) {
     const user = await getCurrentUser();
+    const savedGuestTheme = (await cookies()).get("theme")?.value;
 
-    const initialTheme = getThemeFromPreferences(
-        user?.preferences ?? null
-    );
+    const initialTheme = user
+        ? getThemeFromPreferences(user.preferences)
+        : savedGuestTheme === "dark"
+            ? "dark"
+            : "light";
 
     return (
         <ThemeProvider

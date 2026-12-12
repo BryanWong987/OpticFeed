@@ -1,6 +1,7 @@
 
 "use server";
 
+import { cookies } from "next/headers";
 import { getCurrentUser, updateUserTheme, type Theme } from "@/app/lib/dal";
 
 export async function saveThemePreference(
@@ -14,10 +15,18 @@ export async function saveThemePreference(
     // Ensure the user is authenticated.
     const user = await getCurrentUser();
 
-    if (!user) {
-        throw new Error("You must be logged in to update preferences.");
+    if (user) {
+        await updateUserTheme(user.user_id, theme);
+        return;
     }
 
-    // Save the preference in MySQL.
-    await updateUserTheme(user.user_id, theme);
+    // Store guest preferences in a cookie so they survive navigation and reloads.
+    const cookieStore = await cookies();
+    cookieStore.set("theme", theme, {
+        httpOnly: true,
+        maxAge: 60 * 60 * 24 * 365,
+        path: "/",
+        sameSite: "lax",
+        secure: process.env.NODE_ENV === "production",
+    });
 }

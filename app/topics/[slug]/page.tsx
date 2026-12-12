@@ -164,7 +164,7 @@ async function TopicContent({
                                 {/* Post Statistics */}
                                 <div className="mt-5 flex gap-5 border-t border-border pt-4 text-sm text-muted">
                                     <span>
-                                        Views: {post.views}
+                                        Views: {post.num_views}
                                     </span>
 
                                     <span>

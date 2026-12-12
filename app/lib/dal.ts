@@ -710,6 +710,17 @@ export async function getPostById(
     return rows[0];
 }
 
+export async function incrementPostViews(postId: number): Promise<boolean> {
+    const [result] = await pool.execute<ResultSetHeader>(
+        `UPDATE posts
+         SET num_views = num_views + 1
+         WHERE post_id = ?`,
+        [postId]
+    );
+
+    return result.affectedRows === 1;
+}
+
 // Retrieve comments associated with a post.
 export async function getCommentsByPostId(
     postId: number

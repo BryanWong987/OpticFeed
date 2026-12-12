@@ -2,6 +2,7 @@ import { connection } from "next/server";
 import pool from "@/app/lib/db";
 import Link from "next/link";
 import { Suspense } from "react";
+import { getCurrentUser } from "@/app/lib/dal";
 
 type Status = "pending" | "approved";
 
@@ -18,15 +19,38 @@ interface Topic {
 export default async function Topics() {
     return (
             <main className="max-w-3xl mx-auto p-6">
-                <h1 className="text-3xl font-bold mb-6">
-                    Search News
-                </h1>
+                <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
+                    <h1 className="text-3xl font-bold">
+                        Topics List
+                    </h1>
+
+                    <Suspense fallback={null}>
+                        <SuggestTopicLink />
+                    </Suspense>
+                </div>
     
                 <Suspense fallback={<p>Loading search results...</p>}>
                     <TopicsList/>
                 </Suspense>
             </main>
         );
+}
+
+async function SuggestTopicLink() {
+    const user = await getCurrentUser();
+
+    if (!user) {
+        return null;
+    }
+
+    return (
+        <Link
+            href="/create-topic"
+            className="inline-flex shrink-0 rounded-lg bg-foreground px-4 py-2 font-semibold text-background transition hover:opacity-80 focus:outline-none focus:ring-2 focus:ring-foreground focus:ring-offset-2 focus:ring-offset-background"
+        >
+            Suggest a Topic
+        </Link>
+    );
 }
 
 async function TopicsList() {

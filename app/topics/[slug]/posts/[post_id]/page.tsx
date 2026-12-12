@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import CommentForm from "@/app/components/comment-form";
 import CommentThread from "@/app/components/comment-thread";
+import PostViewCounter from "@/app/components/post-view-counter";
 
 import {
     getPostById,
@@ -149,7 +150,10 @@ async function PostContent({ params }: PostPageProps) {
 
                 {/* Post Statistics */}
                 <div className="mt-6 flex gap-5 border-t border-border pt-4 text-sm text-muted">
-                    <span>Views: {post.views}</span>
+                    <PostViewCounter
+                        postId={post.post_id}
+                        initialViews={post.num_views}
+                    />
                     <span>Comments: {post.num_comments}</span>
                 </div>
 
