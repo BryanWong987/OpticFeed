@@ -33,7 +33,7 @@ export default function HeaderClient({ username, imgPath }: HeaderClientProps) {
 
     return (
         <header className="border-b border-border bg-background">
-            <nav className="mx-auto flex max-w-7xl items-center justify-between gap-6 px-6 py-4">
+            <nav className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-4 gap-y-3 px-4 py-4 sm:flex-nowrap sm:justify-between sm:gap-6 sm:px-6">
 
                 {/* Logo */}
                 <Link
@@ -47,7 +47,7 @@ export default function HeaderClient({ username, imgPath }: HeaderClientProps) {
                 <form
                     onSubmit={handleSearch}
                     role="search"
-                    className="w-full max-w-md"
+                    className="order-3 w-full min-w-0 sm:order-none sm:max-w-md sm:flex-1"
                 >
                     <input
                         type="search"
@@ -60,7 +60,7 @@ export default function HeaderClient({ username, imgPath }: HeaderClientProps) {
                 </form>
 
                 {/* Navigation */}
-                <div className="flex shrink-0 items-center gap-6">
+                <div className="order-2 flex w-full flex-wrap items-center justify-between gap-x-4 gap-y-2 sm:order-none sm:w-auto sm:shrink-0 sm:flex-nowrap sm:justify-normal sm:gap-6">
 
                     <Link
                         href="/topics"

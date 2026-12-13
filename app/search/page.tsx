@@ -282,7 +282,7 @@ async function SearchResults({
                                                 <p className="mt-3 text-sm text-muted">
                                                     <Link
                                                         href="/login"
-                                                        className="text-blue-600 hover:underline dark:text-blue-400"
+                                                        className="text-blue-700 underline dark:text-blue-400"
                                                     >
                                                         Log in
                                                     </Link>{" "}

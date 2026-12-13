@@ -105,7 +105,7 @@ async function PostContent({ params }: PostPageProps) {
                     Topic:{" "}
                     <Link
                         href={`/topics/${post.topic_slug}`}
-                        className="text-blue-600 hover:underline dark:text-blue-400"
+                        className="text-blue-700 underline dark:text-blue-400"
                     >
                         {post.topic_title}
                     </Link>
@@ -140,7 +140,7 @@ async function PostContent({ params }: PostPageProps) {
                                         href={link}
                                         target="_blank"
                                         rel="noopener noreferrer"
-                                        className="break-all text-blue-600 hover:underline dark:text-blue-400"
+                                        className="break-all text-blue-700 underline dark:text-blue-400"
                                     >
                                         {link}
                                     </a>
@@ -181,7 +181,7 @@ async function PostContent({ params }: PostPageProps) {
                     </div>
                 ) : (
                     <p className="mb-8 text-muted">
-                        <a className="text-blue-600 hover:underline dark:text-blue-400" href="/login">
+                        <a className="text-blue-700 underline dark:text-blue-400" href="/login">
                             Log in
                         </a>{" "}
                         to add a comment.

@@ -86,7 +86,7 @@ async function TopicContent({
                     <p className="mt-6 text-muted">
                         <Link
                             href="/login"
-                            className="text-blue-600 hover:underline dark:text-blue-400"
+                            className="text-blue-700 underline dark:text-blue-400"
                         >
                             Log in
                         </Link>{" "}
@@ -145,7 +145,7 @@ async function TopicContent({
                                                                 href={link}
                                                                 target="_blank"
                                                                 rel="noopener noreferrer"
-                                                                className="break-all text-blue-600 hover:underline dark:text-blue-400"
+                                                                className="break-all text-blue-700 underline dark:text-blue-400"
                                                             >
                                                                 {link}
                                                             </a>

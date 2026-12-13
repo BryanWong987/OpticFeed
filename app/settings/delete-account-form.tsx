@@ -22,7 +22,7 @@ export default function DeleteAccountForm() {
                 <button
                     type="button"
                     onClick={() => setIsOpen(!isOpen)}
-                    className="shrink-0 rounded-md border border-red-300 px-4 py-2 text-sm font-medium text-red-600 transition-colors hover:bg-red-50"
+                    className="shrink-0 rounded-md border border-red-300 px-4 py-2 text-sm font-medium text-red-700 transition-colors hover:bg-red-50 dark:text-red-400 dark:hover:bg-red-950"
                 >
                     {isOpen ? 'Cancel' : 'Delete Account'}
                 </button>
@@ -30,7 +30,7 @@ export default function DeleteAccountForm() {
 
             {isOpen && (
                 <form action={formAction} className="mt-5 space-y-4">
-                    <p className="text-sm text-red-600">
+                    <p className="text-sm text-red-700 dark:text-red-400">
                         This permanently deletes your account, profile picture,
                         posts, and comments. This cannot be undone.
                     </p>
@@ -72,7 +72,7 @@ export default function DeleteAccountForm() {
                         <p
                             role="alert"
                             aria-live="polite"
-                            className="text-sm text-red-500"
+                            className="text-sm text-red-700 dark:text-red-400"
                         >
                             {state.message}
                         </p>

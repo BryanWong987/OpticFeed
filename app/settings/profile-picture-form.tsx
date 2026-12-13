@@ -48,6 +48,7 @@ export default function ProfilePictureForm({
                         alt={`${username}'s profile picture`}
                         fill
                         sizes="80px"
+                        unoptimized
                         className="object-cover"
                     />
                 ) : (
