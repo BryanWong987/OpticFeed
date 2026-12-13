@@ -1,6 +1,7 @@
 
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
+import Link from "next/link";
 import CommentForm from "@/app/components/comment-form";
 import CommentThread from "@/app/components/comment-thread";
 import PostViewCounter from "@/app/components/post-view-counter";
@@ -101,7 +102,13 @@ async function PostContent({ params }: PostPageProps) {
 
                 {/* Parent Topic */}
                 <p className="mb-3 text-sm text-muted">
-                    Topic: {post.topic_title}
+                    Topic:{" "}
+                    <Link
+                        href={`/topics/${post.topic_slug}`}
+                        className="text-blue-600 hover:underline dark:text-blue-400"
+                    >
+                        {post.topic_title}
+                    </Link>
                 </p>
 
                 {/* Post Type */}

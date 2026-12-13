@@ -23,6 +23,8 @@ interface Post {
     post_type: string;
     title: string;
     post_body: string;
+    num_views: number;
+    num_comments: number;
     topic_slug: string;
     topic_title: string;
 }
@@ -112,7 +114,10 @@ async function SearchResults({
 
     if (searchQuery && selectedTypes.includes("posts")) {
         const [rows] = await pool.execute(
-            `SELECT p.post_id, p.post_type, p.title, p.post_body,
+            `SELECT p.post_id, p.post_type, p.title, p.post_body, p.num_views,
+                    (SELECT COUNT(*)
+                     FROM comments c
+                     WHERE c.post_id = p.post_id) AS num_comments,
                     t.slug AS topic_slug, t.title AS topic_title
              FROM posts p
              JOIN topics t ON t.topic_id = p.topic_id
@@ -191,7 +196,10 @@ async function SearchResults({
                                             className="block rounded-lg border border-border bg-surface p-4 hover:bg-surface-secondary"
                                         >
                                             <p className="text-sm text-muted">
-                                                {post.post_type} in {post.topic_title}
+                                                {post.post_type} in {post.topic_title} ({post.num_views}{" "}
+                                                {post.num_views === 1 ? "view" : "views"},{" "}
+                                                {post.num_comments}{" "}
+                                                {post.num_comments === 1 ? "comment" : "comments"})
                                             </p>
                                             <h4 className="mt-1 text-xl font-semibold">
                                                 {post.title}

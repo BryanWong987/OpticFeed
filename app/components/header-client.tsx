@@ -3,13 +3,15 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
+import Image from "next/image";
 import { logout } from "@/app/actions/auth";
 
 interface HeaderClientProps {
     username: string | null;
+    imgPath: string | null;
 }
 
-export default function HeaderClient({ username }: HeaderClientProps) {
+export default function HeaderClient({ username, imgPath }: HeaderClientProps) {
     const [query, setQuery] = useState("");
     const router = useRouter();
 
@@ -71,8 +73,18 @@ export default function HeaderClient({ username }: HeaderClientProps) {
                         <>
                             <Link
                                 href="/settings"
-                                className={navLinkClass}
+                                className={`${navLinkClass} flex items-center gap-2`}
                             >
+                                {imgPath && (
+                                    <Image
+                                        src={imgPath}
+                                        alt=""
+                                        width={32}
+                                        height={32}
+                                        unoptimized
+                                        className="h-8 w-8 rounded-full object-cover"
+                                    />
+                                )}
                                 {username}
                             </Link>
 

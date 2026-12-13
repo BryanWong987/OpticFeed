@@ -5,6 +5,9 @@ export default async function Header() {
     const user = await getCurrentUser();
 
     return (
-        <HeaderClient username={user?.username ?? null} />
+        <HeaderClient
+            username={user?.username ?? null}
+            imgPath={user?.img_path ?? null}
+        />
     );
 }

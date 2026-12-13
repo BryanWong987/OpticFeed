@@ -33,7 +33,7 @@ beforeEach(() => {
 describe("HeaderClient", () => {
     it("shows guest navigation and sends trimmed, encoded searches", async () => {
         const user = userEvent.setup();
-        render(<HeaderClient username={null} />);
+        render(<HeaderClient username={null} imgPath={null} />);
 
         expect(screen.getByRole("link", { name: "Login" })).toHaveAttribute(
             "href",
@@ -59,13 +59,28 @@ describe("HeaderClient", () => {
     });
 
     it("shows the account link and logout action for signed-in users", () => {
-        render(<HeaderClient username="reader" />);
+        render(
+            <HeaderClient
+                username="reader"
+                imgPath="/api/profile-picture/reader.webp"
+            />
+        );
 
         expect(screen.getByRole("link", { name: "reader" })).toHaveAttribute(
             "href",
             "/settings"
         );
+        expect(document.querySelector("img")).toHaveAttribute(
+            "src",
+            "/api/profile-picture/reader.webp"
+        );
         expect(screen.getByRole("button", { name: "Logout" })).toBeInTheDocument();
         expect(screen.queryByRole("link", { name: "Login" })).not.toBeInTheDocument();
+    });
+
+    it("does not render a profile picture when none is set", () => {
+        render(<HeaderClient username="reader" imgPath={null} />);
+
+        expect(document.querySelector("img")).not.toBeInTheDocument();
     });
 });
