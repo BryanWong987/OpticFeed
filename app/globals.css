@@ -13,11 +13,11 @@
   --surface-secondary: #eeeeee;
 
   --border: #e5e5e5;
-  --muted: #737373;
+  --muted: #666666;
 
   --input-background: #ffffff;
   --input-border: #d4d4d4;
-  --placeholder: #a3a3a3;
+  --placeholder: #666666;
 }
 
 .dark {
@@ -34,7 +34,7 @@
 
   --input-background: #1c1c1c;
   --input-border: #404040;
-  --placeholder: #737373;
+  --placeholder: #a3a3a3;
 }
 
 @theme inline {

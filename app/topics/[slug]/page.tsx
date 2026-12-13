@@ -5,8 +5,7 @@ import Link from "next/link";
 
 import {
     getPostsByTopicId,
-    getCurrentUser,
-    type Post
+    getCurrentUser
 } from "@/app/lib/dal";
 
 import pool from "@/app/lib/db";

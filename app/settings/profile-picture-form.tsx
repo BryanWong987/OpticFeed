@@ -1,6 +1,7 @@
 
 'use client';
 
+import Image from 'next/image';
 import { useActionState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 
@@ -39,13 +40,15 @@ export default function ProfilePictureForm({
         <div className="flex flex-col gap-4 border-b border-border pb-6 sm:flex-row sm:items-center">
 
             {/* Profile picture */}
-            <div className="flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-full bg-surface-secondary">
+            <div className="relative flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-full bg-surface-secondary">
 
                 {displayedImage ? (
-                    <img
+                    <Image
                         src={displayedImage}
                         alt={`${username}'s profile picture`}
-                        className="h-full w-full object-cover"
+                        fill
+                        sizes="80px"
+                        className="object-cover"
                     />
                 ) : (
                     <svg

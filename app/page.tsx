@@ -110,7 +110,7 @@ export default async function Home() {
             </p>
             <Link
               href="/login"
-              aria-label="Login Button"
+              aria-label="Login/Sign Up"
               className="inline-flex rounded-lg bg-foreground px-4 py-2 font-semibold text-background transition hover:opacity-80 focus:outline-none focus:ring-2 focus:ring-foreground focus:ring-offset-2 focus:ring-offset-background"
             >
               Login/Sign Up
@@ -155,7 +155,7 @@ export default async function Home() {
           </p>
           <Link
             href="/create-topic"
-            aria-label="Suggest Topic Button"
+            aria-label="Suggest a Topic"
             className="inline-flex rounded-lg bg-foreground px-4 py-2 font-semibold text-background transition hover:opacity-80 focus:outline-none focus:ring-2 focus:ring-foreground focus:ring-offset-2 focus:ring-offset-background"
           >
             Suggest a Topic
