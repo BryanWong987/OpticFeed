@@ -50,6 +50,23 @@ sudo bash deploy/setup-ec2.sh
 The deploy script runs unit and E2E tests before copying files. Configure `.env.test` with the dedicated `opticfeed_test` database and install the Playwright Chromium browser first; a test failure prevents deployment.
 6. Navigate to your public IP website to view the project.
 
+## Common npm scripts
+
+Run these commands from the project root:
+
+| Command | Purpose |
+| --- | --- |
+| `npm run dev` | Start the Next.js development server. |
+| `npm run build` | Create a production build. |
+| `npm start` | Start the production server; run `npm run build` first. |
+| `npm run lint` | Run ESLint. |
+| `npm run seed` | Create missing tables and add sample data using `.env`. |
+| `npm run db:migrate` | Run the configured database migration using `.env`. |
+| `npm run db:reset` | Drop the project tables, then recreate and seed them using `.env`. |
+
+**Warning:** `npm run db:reset` deletes the `accounts`, `topics`, `posts`, and
+`comments` tables in the database configured by `.env`. Do not run it against a
+database containing data you need to keep.
 
 ## Testing
 
@@ -71,20 +88,36 @@ The project has unit/component tests with Jest and React Testing Library, and br
    Do not point test settings at your development or production database.
 4. Copy `.env.test.example` to `.env.test` and fill in the test database credentials. Keep `.env.test` private; it is ignored by Git.
 
-The seed command refuses to run unless `DB_NAME` is exactly `opticfeed_test`. It creates or seeds the test schema without resetting any database.
+`npm run db:seed:test` refuses to run unless `DB_NAME` is exactly
+`opticfeed_test`. It creates missing tables and adds sample rows without
+dropping or resetting the database. `npm run test:e2e` runs this seed step
+automatically before building and testing.
 
 ### Run tests
 
-Run focused unit/component tests:
+Run the unit/component tests:
 ```
 npm run test:unit
 ```
 
-Seed the isolated test database and run Playwright journeys:
+Seed the isolated test database, build with test settings, start the production
+server on `127.0.0.1:3010`, and run the Playwright suite:
 ```
 npm run test:e2e
 ```
 
-The E2E command builds the app with test-only environment settings before starting the production server.
+The E2E suite includes user-flow tests, axe-core WCAG accessibility scans, and
+responsive checks at 375px and 1280px. The Playwright configuration starts and
+stops the test server automatically.
 
-The browser tests use the seeded `user123` account (`Password_123`) and clean up records and profile-picture files they create.
+To run only the accessibility or responsive checks (the command still seeds
+the test database and builds the app first):
+```
+npm run test:e2e -- tests/e2e/accessibility.spec.ts
+npm run test:e2e -- tests/e2e/responsive.spec.ts
+```
+
+The browser tests use the seeded `user123` account (`Password_123`) and clean up
+records and profile-picture files they create. `npm run build:test` and
+`npm run test:e2e:server` are helper scripts used by the E2E workflow; the
+standard `npm run test:e2e` command invokes them as needed.
